@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Vitral Labs
 
 Crea una página de inicio (landing page) corporativa, moderna y de alta precisión para "VITRAL INSTITUTE" (vitralinstitute.com) basada en las siguientes especificaciones de diseño y estructura UI/UX:
@@ -94,3 +95,7 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+=======
+# vitralinstitute_main
+main page vitral institute
+>>>>>>> 9c5c21ebb12f6be02fafcf50c975c5c296754024
