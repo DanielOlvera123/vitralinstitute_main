@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "sdk_version": "0.24.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "vitral-institute-mcp",
+      "version": "0.1.0",
+      "title": "Vitral Institute MCP"
+    },
+    "tools": [
+      {
+        "name": "get_institute_info",
+        "title": "Get Vitral Institute overview",
+        "description": "Return a short public overview of Vitral Institute (name, tagline, focus areas, website) in Spanish or English.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "language": {
+              "description": "Preferred language: 'es' or 'en'. Defaults to 'es'.",
+              "type": "string",
+              "enum": [
+                "es",
+                "en"
+              ]
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_solutions",
+        "title": "List Vitral Institute solutions",
+        "description": "List the industry solutions offered by Vitral Institute with a short description of each.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
