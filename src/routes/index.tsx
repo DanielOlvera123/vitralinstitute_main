@@ -1,54 +1,45 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import {
-  Facebook,
-  Twitter,
-  Youtube,
-  Instagram,
-  Menu,
-  X,
-  ChevronDown,
-} from "lucide-react";
-
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Vitral Institute — Ciencia Aplicada e Innovación" },
-      {
-        name: "description",
-        content:
-          "Innovando desde la ciencia aplicada: resolviendo los desafíos críticos del mundo en salud, energía y seguridad.",
-      },
-      { property: "og:title", content: "Vitral Institute — Ciencia Aplicada" },
-      {
-        property: "og:description",
-        content:
-          "Instituto de ciencia aplicada enfocado en salud global, energía sostenible y seguridad nacional.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Landing,
-});
+import { Facebook, Twitter, Youtube, Instagram, Menu, X, ChevronDown } from "lucide-react";
 
 type Lang = "ES" | "EN";
 
 const copy = {
   ES: {
-    nav: ["Vitral Institute", "Nuestra Ciencia", "Soluciones por Industria", "Nuestra Gente", "Insights", "Contacto"],
+    nav: [
+      "Vitral Institute",
+      "Nuestra Ciencia",
+      "Soluciones por Industria",
+      "Nuestra Gente",
+      "Insights",
+      "Contacto",
+    ],
     solutionsDropdown: ["Salud", "Geomática"],
     heroTitle: "Transformando Conocimiento en Soluciones.",
-    quickLinksA: { title: "Enlaces Rápidos", items: ["Vitral Institute", "Nuestra Ciencia", "Soluciones", "Nuestra Gente"] },
-    quickLinksB: { title: "Recursos", items: ["Contacto", "Insights", "Publicaciones", "Investigación"] },
+    quickLinksA: {
+      title: "Enlaces Rápidos",
+      items: ["Vitral Institute", "Nuestra Ciencia", "Soluciones", "Nuestra Gente"],
+    },
+    quickLinksB: {
+      title: "Recursos",
+      items: ["Contacto", "Insights", "Publicaciones", "Investigación"],
+    },
     footerCopy: "© Vitral Institute — Ciencia Aplicada y Desarrollo Tecnológico",
   },
   EN: {
-    nav: ["Vitral Institute", "Our Science", "Industry Solutions", "Our People", "Insights", "Contact"],
+    nav: [
+      "Vitral Institute",
+      "Our Science",
+      "Industry Solutions",
+      "Our People",
+      "Insights",
+      "Contact",
+    ],
     solutionsDropdown: ["Health", "Geomatics"],
     heroTitle: "Transforming Knowledge into Solutions.",
-    quickLinksA: { title: "Quick Links", items: ["Vitral Institute", "Our Science", "Solutions", "Our People"] },
+    quickLinksA: {
+      title: "Quick Links",
+      items: ["Vitral Institute", "Our Science", "Solutions", "Our People"],
+    },
     quickLinksB: { title: "Resources", items: ["Contact", "Insights", "Publications", "Research"] },
     footerCopy: "© Vitral Institute — Applied Science and Technology Development",
   },
@@ -56,7 +47,7 @@ const copy = {
 
 const SOLUTIONS_INDEX = 2;
 
-function Landing() {
+export default function Landing() {
   const [lang, setLang] = useState<Lang>("EN");
   const [menuOpen, setMenuOpen] = useState(false);
   const t = copy[lang];
@@ -71,8 +62,12 @@ function Landing() {
           <div className="flex h-20 items-center justify-between gap-4">
             <a href="/" className="flex items-center shrink-0">
               <div className="flex flex-col leading-none">
-                <span className="text-xl sm:text-2xl font-light tracking-[0.15em] text-white">VITRAL</span>
-                <span className="text-[10px] sm:text-xs font-light tracking-[0.35em] text-white/70 mt-0.5">INSTITUTE</span>
+                <span className="text-xl sm:text-2xl font-light tracking-[0.15em] text-white">
+                  VITRAL
+                </span>
+                <span className="text-[10px] sm:text-xs font-light tracking-[0.35em] text-white/70 mt-0.5">
+                  INSTITUTE
+                </span>
               </div>
             </a>
 
@@ -110,7 +105,7 @@ function Landing() {
                   <a key={item} href="#" className="transition-colors hover:text-electric">
                     {item}
                   </a>
-                )
+                ),
               )}
             </nav>
 
@@ -120,8 +115,16 @@ function Landing() {
                 aria-label="Toggle language"
                 className="hidden sm:flex items-center rounded border border-white/15 px-1 py-1 text-xs font-semibold"
               >
-                <span className={`px-2 py-0.5 rounded ${lang === "ES" ? "bg-electric text-white" : "text-white/60"}`}>ES</span>
-                <span className={`px-2 py-0.5 rounded ${lang === "EN" ? "bg-electric text-white" : "text-white/60"}`}>EN</span>
+                <span
+                  className={`px-2 py-0.5 rounded ${lang === "ES" ? "bg-electric text-white" : "text-white/60"}`}
+                >
+                  ES
+                </span>
+                <span
+                  className={`px-2 py-0.5 rounded ${lang === "EN" ? "bg-electric text-white" : "text-white/60"}`}
+                >
+                  EN
+                </span>
               </button>
               <button
                 aria-label="Menu"
@@ -138,17 +141,29 @@ function Landing() {
                 idx === SOLUTIONS_INDEX ? (
                   <MobileSolutions key={item} label={item} options={t.solutionsDropdown} />
                 ) : (
-                  <a key={item} href="#" className="px-2 py-2 rounded text-white/90 hover:bg-white/5">
+                  <a
+                    key={item}
+                    href="#"
+                    className="px-2 py-2 rounded text-white/90 hover:bg-white/5"
+                  >
                     {item}
                   </a>
-                )
+                ),
               )}
               <button
                 onClick={toggleLang}
                 className="mt-2 self-start flex items-center rounded border border-white/15 px-1 py-1 text-xs font-semibold"
               >
-                <span className={`px-2 py-0.5 rounded ${lang === "ES" ? "bg-electric text-white" : "text-white/60"}`}>ES</span>
-                <span className={`px-2 py-0.5 rounded ${lang === "EN" ? "bg-electric text-white" : "text-white/60"}`}>EN</span>
+                <span
+                  className={`px-2 py-0.5 rounded ${lang === "ES" ? "bg-electric text-white" : "text-white/60"}`}
+                >
+                  ES
+                </span>
+                <span
+                  className={`px-2 py-0.5 rounded ${lang === "EN" ? "bg-electric text-white" : "text-white/60"}`}
+                >
+                  EN
+                </span>
               </button>
             </nav>
           )}
@@ -177,7 +192,11 @@ function Landing() {
               <h4 className="text-sm font-semibold text-white mb-5">{t.quickLinksA.title}</h4>
               <ul className="space-y-3 text-sm text-white/70">
                 {t.quickLinksA.items.map((item) => (
-                  <li key={item}><a href="#" className="hover:text-electric transition-colors">{item}</a></li>
+                  <li key={item}>
+                    <a href="#" className="hover:text-electric transition-colors">
+                      {item}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -185,7 +204,11 @@ function Landing() {
               <h4 className="text-sm font-semibold text-white mb-5">{t.quickLinksB.title}</h4>
               <ul className="space-y-3 text-sm text-white/70">
                 {t.quickLinksB.items.map((item) => (
-                  <li key={item}><a href="#" className="hover:text-electric transition-colors">{item}</a></li>
+                  <li key={item}>
+                    <a href="#" className="hover:text-electric transition-colors">
+                      {item}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -209,8 +232,16 @@ function Landing() {
               onClick={toggleLang}
               className="flex items-center rounded border border-white/15 px-1 py-1 text-xs font-semibold"
             >
-              <span className={`px-2 py-0.5 rounded ${lang === "ES" ? "bg-electric text-white" : "text-white/60"}`}>ES</span>
-              <span className={`px-2 py-0.5 rounded ${lang === "EN" ? "bg-electric text-white" : "text-white/60"}`}>EN</span>
+              <span
+                className={`px-2 py-0.5 rounded ${lang === "ES" ? "bg-electric text-white" : "text-white/60"}`}
+              >
+                ES
+              </span>
+              <span
+                className={`px-2 py-0.5 rounded ${lang === "EN" ? "bg-electric text-white" : "text-white/60"}`}
+              >
+                EN
+              </span>
             </button>
           </div>
         </div>
@@ -230,7 +261,9 @@ function MobileSolutions({ label, options }: { label: string; options: readonly 
         className="flex items-center justify-between px-2 py-2 rounded text-white/90 hover:bg-white/5"
       >
         <span>{label}</span>
-        <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <ChevronDown
+          className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
       </button>
       <div
         className={`grid transition-all duration-200 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
